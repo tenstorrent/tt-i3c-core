@@ -2,7 +2,7 @@
 
 // Description: Decodes Command Descriptor and forwards byte to be sent on the
 // I3C / I2C bus to the
-// i3c_controller_fsm and i2c_controller_fsm
+// i3c_controller_fsm and i2c_controller_fsm_i3ccore
 // TODO: Add support for data byte ordering modes (HC_CONTROL.DATA_BYTE_ORDER_MODE)
 
 module flow_active
@@ -435,6 +435,7 @@ module flow_active
 
   // RLT storage is exported to the top-level memory interface. Depth is fixed at 128
   // (one entry per 7-bit I3C address); the connected RAM must match.
+  assign rlt_mem_sink_o.clk     = clk_i;
   // Write Port: dynamic address -> DAT index
   assign rlt_mem_sink_o.a_req   = rlt_wreq;
   assign rlt_mem_sink_o.a_write = 1'b1;
