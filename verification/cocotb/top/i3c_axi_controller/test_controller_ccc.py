@@ -604,7 +604,7 @@ async def test_controller_ccc_entdaa(dut):
         entry_dyn_addr = (dword3 & 0xFF) >> 1            # Bits [103:96] (7 bits of DWORD 3, LSB is parity bit)
         
         # Reconstruct the 48-bit PID to compare safely against the STBY_CR reading
-        entry_pid = (entry_pid_lo << 32) | entry_pid_hi
+        entry_pid = (entry_pid_hi << 16) | entry_pid_lo
         
         dut._log.info(
             f"DCT Entry {i} (Index {dct_table_index + i}) at address 0x{entry_addr:x}: "
