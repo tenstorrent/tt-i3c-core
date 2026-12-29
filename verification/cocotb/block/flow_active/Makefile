@@ -27,7 +27,9 @@ VERILOG_SOURCES += \
     $(CALIPTRA_ROOT)/src/caliptra_prim/rtl/caliptra_prim_count_pkg.sv \
     $(CALIPTRA_ROOT)/src/caliptra_prim/rtl/caliptra_prim_util_pkg.sv \
     $(CALIPTRA_ROOT)/src/caliptra_prim/rtl/caliptra_prim_pkg.sv \
-    $(CALIPTRA_ROOT)/src/axi/rtl/axi_pkg.sv \
+    $(CALIPTRA_ROOT)/src/caliptra_prim/rtl/caliptra_prim_fifo_sync_cnt.sv \
+    $(CALIPTRA_ROOT)/src/caliptra_prim/rtl/caliptra_prim_fifo_sync.sv \
+    $(CALIPTRA_ROOT)/src/axi/rtl/i3ccore_axi_pkg.sv \
     $(CALIPTRA_ROOT)/src/axi/rtl/axi_if.sv \
     $(CALIPTRA_ROOT)/src/axi/rtl/axi_addr.v \
     $(CALIPTRA_ROOT)/src/libs/rtl/skidbuffer.v \
@@ -50,6 +52,7 @@ VERILOG_SOURCES += \
     $(SRC_DIR)/hci/csri.sv \
     $(SRC_DIR)/hci/dxt.sv \
     $(SRC_DIR)/hci/hci.sv \
+    $(TEST_DIR)/../lib_flow_active/prim_fifo_sync.sv \
     $(TEST_DIR)/../lib_flow_active/controller_active_flow_active.sv \
     $(TEST_DIR)/../lib_flow_active/controller_flow_active.sv \
     $(TEST_DIR)/../lib_flow_active/i3c_flow_active.sv \

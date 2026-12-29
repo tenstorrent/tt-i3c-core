@@ -274,8 +274,8 @@ module test_wrapper #(
       .wdata_i(dat_mem_sink.wdata),
       .wmask_i(dat_mem_sink.wmask),
       .rdata_o(dat_mem_src.rdata),
-      .rvalid_o(dat_mem_src.rvalid),  // Unused
-      .rerror_o(dat_mem_src.rerror),  // Unused
+      .rvalid_o(),
+      .rerror_o(),
       .cfg_i('0)  // Unused
   );
 
@@ -292,8 +292,8 @@ module test_wrapper #(
       .wdata_i(dct_mem_sink.wdata),
       .wmask_i(dct_mem_sink.wmask),
       .rdata_o(dct_mem_src.rdata),
-      .rvalid_o(dct_mem_src.rvalid),  // Unused
-      .rerror_o(dct_mem_src.rerror),  // Unused
+      .rvalid_o(),
+      .rerror_o(),
       .cfg_i('0)  // Unused
   );
 `endif  // CONTROLLER_SUPPORT

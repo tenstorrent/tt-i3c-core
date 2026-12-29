@@ -320,6 +320,16 @@ def flow_active_immediate_write_verify(session, test_group, test_name, coverage,
 @test(
     TestParams(
         ["tests", "axi-controller", "target", "controller"],
+        ["flow_active"],
+        ["test_flow_active_entdaa"],
+    )
+)
+def flow_active_entdaa_verify(session, test_group, test_name, coverage, simulator):
+    verify_block(session, test_group, test_name, coverage, simulator)
+
+@test(
+    TestParams(
+        ["tests", "axi-controller", "target", "controller"],
         ["hci_queues_axi"],
         [
             "test_clear",
