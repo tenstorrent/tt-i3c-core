@@ -147,6 +147,11 @@ module controller_active_flow_active
   logic [RxFifoWidth-1:0] rx_fifo_wdata;
   logic unused_fmt_flag_restart_after, unused_i3c_fsm_idle;
   logic fmt_bit;
+  // Bus-side inputs that the cocotb tests drive; they idle at zero.
+  logic fmt_receive_nack = 1'b0;
+  logic [7:0] fmt_byte_in = '0;
+  logic fmt_bit_in = 1'b0;
+  logic fmt_flag_read_valid = 1'b0;
 
   flow_active flow_fsm (
       .clk_i,
@@ -210,11 +215,11 @@ module controller_active_flow_active
       .fmt_flag_restart_after_o(unused_fmt_flag_restart_after),
       .fmt_flag_read_continuous_o(fmt_flag_read_continue_o),
       .fmt_flag_nak_ok_o(fmt_flag_nak_ok_o),
-      .fmt_receive_nack_i(1'b0),  // we never receive nacks in this test
+      .fmt_receive_nack_i(fmt_receive_nack),
       .fmt_sda_arbitration_i(1'b0),  // this feature is not tested in this test
-      .fmt_byte_i('0),  // unused
-      .fmt_bit_i(1'b0),  // unused
-      .fmt_flag_read_valid_i(1'b0),  // unused
+      .fmt_byte_i(fmt_byte_in),
+      .fmt_bit_i(fmt_bit_in),
+      .fmt_flag_read_valid_i(fmt_flag_read_valid),
       .fmt_flag_hdr_exit_o(unhandled_unexp_nak_o),
       .unhandled_nak_timeout_o(unhandled_nak_timeout_o),
       .rx_fifo_wvalid_i(rx_fifo_wvalid),  // unconnected
